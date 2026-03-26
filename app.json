@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/game/game",
+    "pages/room/room"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#1a6b3c",
+    "navigationBarTitleText": "欢乐麻将",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#1a6b3c"
+  },
+  "networkTimeout": {
+    "connectSocket": 10000
+  },
+  "sitemapLocation": "sitemap.json"
+}

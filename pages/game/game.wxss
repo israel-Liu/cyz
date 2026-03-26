@@ -1,0 +1,142 @@
+.game-container {
+  width: 100vw;
+  height: 100vh;
+  background: #1a6b3c;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 牌基础样式 */
+.tile {
+  width: 56rpx;
+  height: 80rpx;
+  background: #fff;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  box-shadow: 2rpx 4rpx 8rpx rgba(0,0,0,0.3);
+  margin: 4rpx;
+  transition: transform 0.1s;
+}
+
+.tile.back {
+  background: #2d4a8a;
+  color: transparent;
+}
+
+.tile.selected {
+  transform: translateY(-16rpx);
+  box-shadow: 2rpx 8rpx 16rpx rgba(0,0,0,0.4);
+}
+
+.tile.discard {
+  width: 44rpx;
+  height: 64rpx;
+  font-size: 22rpx;
+}
+
+/* 区域布局 */
+.player-area.top,
+.player-area.bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8rpx;
+}
+
+.side-areas {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+}
+
+.player-area.left,
+.player-area.right {
+  display: flex;
+  align-items: center;
+  padding: 8rpx;
+}
+
+.tile-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tile-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 中央牌桌 */
+.table-center {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.table-canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.discard-pool {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  max-width: 360rpx;
+}
+
+/* 操作栏 */
+.action-bar {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 12rpx;
+}
+
+.action-btn {
+  padding: 0 40rpx;
+  height: 64rpx;
+  border-radius: 32rpx;
+  background: rgba(245,216,122,0.9);
+  color: #5a2d00;
+  font-size: 28rpx;
+  font-weight: bold;
+  border: none;
+}
+
+.action-btn[disabled] {
+  opacity: 0.4;
+}
+
+/* 碰杠胡浮层 */
+.action-popup {
+  position: fixed;
+  bottom: 220rpx;
+  right: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  z-index: 100;
+}
+
+.action-popup button {
+  width: 120rpx;
+  height: 80rpx;
+  border-radius: 16rpx;
+  background: #e8a020;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
+  border: none;
+}

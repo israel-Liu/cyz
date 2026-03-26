@@ -1,0 +1,59 @@
+<view class="game-container">
+  <!-- 对家（上方） -->
+  <view class="player-area top">
+    <view class="tile-row opponent">
+      <view class="tile back" wx:for="{{opponents[1].handCount}}" wx:key="index"></view>
+    </view>
+  </view>
+
+  <!-- 左家 / 右家 -->
+  <view class="side-areas">
+    <view class="player-area left">
+      <view class="tile-col opponent">
+        <view class="tile back" wx:for="{{opponents[0].handCount}}" wx:key="index"></view>
+      </view>
+    </view>
+
+    <!-- 中央牌桌 -->
+    <view class="table-center">
+      <canvas type="2d" id="tableCanvas" class="table-canvas"
+        bindtouchstart="onCanvasTouchStart">
+      </canvas>
+      <view class="discard-pool">
+        <view class="tile discard"
+          wx:for="{{discardPool}}" wx:key="index">{{item.display}}</view>
+      </view>
+    </view>
+
+    <view class="player-area right">
+      <view class="tile-col opponent">
+        <view class="tile back" wx:for="{{opponents[2].handCount}}" wx:key="index"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我方手牌（下方） -->
+  <view class="player-area bottom">
+    <view class="tile-row my-hand">
+      <view class="tile {{item.selected ? 'selected' : ''}}"
+        wx:for="{{myHand}}" wx:key="index"
+        bindtap="selectTile" data-index="{{index}}">
+        {{item.display}}
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-bar">
+      <button class="action-btn" bindtap="discard" disabled="{{!selectedTile}}">出牌</button>
+      <button class="action-btn" bindtap="drawTile">摸牌</button>
+    </view>
+  </view>
+
+  <!-- 操作提示浮层（碰/杠/胡） -->
+  <view class="action-popup" wx:if="{{showActions}}">
+    <button wx:if="{{actions.peng}}" bindtap="doPeng">碰</button>
+    <button wx:if="{{actions.gang}}" bindtap="doGang">杠</button>
+    <button wx:if="{{actions.hu}}"   bindtap="doHu">胡</button>
+    <button bindtap="doPass">过</button>
+  </view>
+</view>
